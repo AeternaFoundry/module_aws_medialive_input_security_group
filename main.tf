@@ -11,5 +11,14 @@ resource "aws_medialive_input_security_group" "medialive_input_security_groups" 
       cidr = whitelist_rules.value.cidr
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 

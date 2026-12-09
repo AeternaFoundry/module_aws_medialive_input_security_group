@@ -8,6 +8,10 @@ Optional:
     - region
     - tags
     - tags_all
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -16,6 +20,11 @@ EOT
     tags_all = optional(map(string))
     whitelist_rules = list(object({
       cidr = string
+    }))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
     }))
   }))
   validation {
